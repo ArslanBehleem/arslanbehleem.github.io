@@ -101,7 +101,7 @@ var ABPORTFOLIO_ITEMS = [
 	{ tag:'Ads', title:'Ad/Promo #9', href:'https://www.youtube.com/shorts/', orientation:'vertical' },
 	
 	{ tag:'Motion', title:'Motion Graphics #1', href:'https://www.youtube.com/shorts/IZEB2PcZ2b0', orientation:'vertical' },
-	{ tag:'Motion', title:'Token Fabric | Product Ad', href:'https://youtu.be/wMyaErob5z8', orientation:'horizontal' },
+	{ tag:'Motion', title:'Token Fabric | Product Ad', href:'https://www.youtube.com/watch?v=wMyaErob5z8', orientation:'horizontal' },
 	{ tag:'Motion', title:'Motion Graphics #3', href:'https://www.youtube.com/shorts/', orientation:'vertical' },
 	{ tag:'Motion', title:'Motion Graphics #4', href:'https://www.youtube.com/shorts/', orientation:'vertical' },
 	{ tag:'Motion', title:'Motion Graphics #5', href:'https://www.youtube.com/shorts/', orientation:'vertical' },
