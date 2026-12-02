@@ -99,6 +99,7 @@ var ABPORTFOLIO_ITEMS = [
 	{ tag:'Ads', title:'Shaz Ramlee Ambassador', href:'https://www.youtube.com/shorts/jV3AEdgwRso', orientation:'vertical' },
 	{ tag:'Ads', title:'La Delizia Sponsor', href:'https://www.youtube.com/shorts/tjMK_xqF28g', orientation:'vertical' },
 	{ tag:'Ads', title:'UCI Sponsor', href:'https://www.youtube.com/shorts/BAwgV7QQq4M', orientation:'vertical' },
+	{ tag:'Ads', title:'Etna & Senda Sponsor', href:'https://www.youtube.com/shorts/IrObJBmdwxg', orientation:'vertical' },
 	
 	{ tag:'Motion', title:'Motion Graphics #1', href:'https://www.youtube.com/shorts/IZEB2PcZ2b0', orientation:'vertical' },
 	{ tag:'Motion', title:'Token Fabric | Product Ad', href:'https://www.youtube.com/watch?v=wMyaErob5z8', orientation:'horizontal' },
