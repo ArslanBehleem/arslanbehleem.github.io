@@ -96,9 +96,9 @@ var ABPORTFOLIO_ITEMS = [
 	{ tag:'Ads', title:'Ad/Promo #4', href:'https://www.youtube.com/shorts/UbQEUCvTZ8Y', orientation:'vertical' },
 	{ tag:'Ads', title:'Ad/Promo #5', href:'https://www.youtube.com/shorts/Yr35QW_fFTE', orientation:'vertical' },
 	{ tag:'Ads', title:'Ad/Promo #6', href:'https://www.youtube.com/shorts/rPvHG42F9d8', orientation:'vertical' },
-	{ tag:'Ads', title:'Ad/Promo #7', href:'https://www.youtube.com/shorts/', orientation:'vertical' },
-	{ tag:'Ads', title:'Ad/Promo #8', href:'https://www.youtube.com/shorts/', orientation:'vertical' },
-	{ tag:'Ads', title:'Ad/Promo #9', href:'https://www.youtube.com/shorts/', orientation:'vertical' },
+	{ tag:'Ads', title:'Shaz Ramlee Senda Ambassador | Brand Film', href:'https://www.youtube.com/shorts/jV3AEdgwRso', orientation:'vertical' },
+	{ tag:'Ads', title:'Longobarda x La Delizia | Brand Film', href:'https://www.youtube.com/shorts/tjMK_xqF28g', orientation:'vertical' },
+	{ tag:'Ads', title:'Longobarda x UCI | Brand Film', href:'https://www.youtube.com/shorts/BAwgV7QQq4M', orientation:'vertical' },
 	
 	{ tag:'Motion', title:'Motion Graphics #1', href:'https://www.youtube.com/shorts/IZEB2PcZ2b0', orientation:'vertical' },
 	{ tag:'Motion', title:'Token Fabric | Product Ad', href:'https://www.youtube.com/watch?v=wMyaErob5z8', orientation:'horizontal' },
