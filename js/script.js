@@ -88,7 +88,8 @@ var ABPORTFOLIO_ITEMS = [
 	{ tag:'Short-form', title:'Short-form #5', href:'https://www.youtube.com/shorts/h5RNyXS0Co8', orientation:'vertical' },
 	{ tag:'Short-form', title:'Short-form #6', href:'https://www.youtube.com/shorts/d2vdGKjyYKs', orientation:'vertical' },
 	{ tag:'Short-form', title:'Short-form #7', href:'https://www.youtube.com/shorts/13jM3seq_kA', orientation:'vertical' },
-	{ tag:'Short-form', title:'Short-form #8', href:'https://www.youtube.com/shorts/', orientation:'vertical' },
+	{ tag:'Short-form', title:'Lucas Talking Head', href:'https://www.youtube.com/shorts/RzDe6kE7W88', orientation:'vertical' },
+	{ tag:'Short-form', title:'Stanley Meyer Story', href:'https://www.youtube.com/shorts/wJQNGpn_87E', orientation:'vertical' },
 	
 	{ tag:'Ads', title:'Ad/Promo #1', href:'https://www.youtube.com/shorts/c2bVSSn38AU', orientation:'vertical' },
 	{ tag:'Ads', title:'Ad/Promo #2', href:'https://www.youtube.com/shorts/_6oWPU3cExA', orientation:'vertical' },
@@ -105,7 +106,7 @@ var ABPORTFOLIO_ITEMS = [
 	
 	{ tag:'Motion', title:'Motion Graphics #1', href:'https://www.youtube.com/shorts/IZEB2PcZ2b0', orientation:'vertical' },
 	{ tag:'Motion', title:'Token Fabric | Product Ad', href:'https://www.youtube.com/watch?v=wMyaErob5z8', orientation:'horizontal' },
-	{ tag:'Motion', title:'Motion Graphics #3', href:'https://www.youtube.com/shorts/', orientation:'vertical' },
+	{ tag:'Motion', title:'Nosh App Tutorial', href:'https://www.youtube.com/watch?v=mzoV1G636Pw', orientation:'horizontal' },
 	{ tag:'Motion', title:'Motion Graphics #4', href:'https://www.youtube.com/shorts/', orientation:'vertical' },
 	{ tag:'Motion', title:'Motion Graphics #5', href:'https://www.youtube.com/shorts/', orientation:'vertical' },
 	{ tag:'Motion', title:'Motion Graphics #6', href:'https://www.youtube.com/shorts/', orientation:'vertical' },
