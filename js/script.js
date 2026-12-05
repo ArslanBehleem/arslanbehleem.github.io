@@ -90,6 +90,10 @@ var ABPORTFOLIO_ITEMS = [
 	{ tag:'Short-form', title:'Short-form #7', href:'https://www.youtube.com/shorts/13jM3seq_kA', orientation:'vertical' },
 	{ tag:'Short-form', title:'Lucas Talking Head', href:'https://www.youtube.com/shorts/RzDe6kE7W88', orientation:'vertical' },
 	{ tag:'Short-form', title:'Stanley Meyer Story', href:'https://www.youtube.com/shorts/wJQNGpn_87E', orientation:'vertical' },
+	{ tag:'Short-form', title:'Dream Life', href:'https://www.youtube.com/shorts/_BwV7NuIXRQ', orientation:'vertical' },
+	{ tag:'Short-form', title:'Imaginary Number', href:'https://www.youtube.com/shorts/Kmb2sLc60n8', orientation:'vertical' },
+	{ tag:'Short-form', title:'Fake Courage', href:'https://www.youtube.com/shorts/74URqlLzjNo', orientation:'vertical' },
+	{ tag:'Short-form', title:'Burnt Out', href:'https://www.youtube.com/shorts/GDAYxyMicEY', orientation:'vertical' },
 	
 	{ tag:'Ads', title:'Ad/Promo #1', href:'https://www.youtube.com/shorts/c2bVSSn38AU', orientation:'vertical' },
 	{ tag:'Ads', title:'Ad/Promo #2', href:'https://www.youtube.com/shorts/_6oWPU3cExA', orientation:'vertical' },
