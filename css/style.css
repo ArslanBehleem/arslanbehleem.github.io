@@ -174,8 +174,8 @@ a {
     text-decoration: none;
 }
 
-a:active,
-a:hover {
+a:not([class]):active,
+a:not([class]):hover {
     color: var(--color-link-hover);
 }
 
@@ -1758,12 +1758,8 @@ section.arslanbehleem-sec {
 /* Client spotlight slider */
 .arslanbehleem-clients { margin-top: 1.5rem; }
 .arslanbehleem-cs {
-    position: relative;
     border-radius: var(--radius-xl);
-    background:
-        radial-gradient(600px 300px at 0% 0%, rgba(120, 245, 183, 0.10), transparent 70%),
-        radial-gradient(500px 300px at 100% 100%, rgba(122, 184, 255, 0.10), transparent 70%),
-        var(--arslanbehleem-card);
+    background: var(--arslanbehleem-card);
     border: 1px solid rgba(255, 255, 255, 0.12);
     overflow: hidden;
 }
@@ -1775,23 +1771,25 @@ section.arslanbehleem-sec {
 .arslanbehleem-cs-slide {
     flex: 0 0 100%;
     min-width: 0;
-    box-sizing: border-box;
-    padding: clamp(1.5rem, 4vw, 3rem);
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.5rem;
-    align-items: center;
 }
+/* left: client identity panel */
 .arslanbehleem-cs-brand {
     display: flex;
     align-items: center;
     gap: 1rem;
+    padding: 1.5rem;
+    background:
+        radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--mono) 28%, transparent), transparent 70%),
+        rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .arslanbehleem-cs-mono,
 .arslanbehleem-cs-logo {
-    width: 72px;
-    height: 72px;
-    border-radius: 18px;
+    width: 76px;
+    height: 76px;
+    border-radius: 20px;
     flex-shrink: 0;
 }
 .arslanbehleem-cs-logo { object-fit: cover; background: #fff; }
@@ -1799,102 +1797,108 @@ section.arslanbehleem-sec {
     display: grid;
     place-items: center;
     font-weight: 800;
-    font-size: 1.6rem;
-    letter-spacing: 0.02em;
+    font-size: 1.75rem;
     color: var(--mono);
-    background: color-mix(in srgb, var(--mono) 14%, transparent);
-    border: 1px solid color-mix(in srgb, var(--mono) 45%, transparent);
+    background: color-mix(in srgb, var(--mono) 16%, rgba(11, 16, 32, 0.6));
+    border: 1px solid color-mix(in srgb, var(--mono) 50%, transparent);
+    box-shadow: 0 12px 40px color-mix(in srgb, var(--mono) 25%, transparent);
 }
+.arslanbehleem-cs-id { min-width: 0; }
 .arslanbehleem-cs-name {
     font-size: var(--text-2xl);
     font-weight: 800;
-    line-height: 1.2;
+    line-height: 1.15;
 }
-.arslanbehleem-cs-name a { color: inherit; text-decoration: none; }
-.arslanbehleem-cs-name a:hover { color: var(--arslanbehleem-accent); }
 .arslanbehleem-cs-sub {
     font-size: var(--text-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    opacity: 0.6;
-    margin-top: 0.3rem;
+    opacity: 0.65;
+    margin-top: 0.4rem;
 }
-.arslanbehleem-cs-headline {
-    margin: 0;
-    font-size: var(--h3-size);
-    line-height: 1.2;
-    font-weight: 800;
+/* right: about + testimonial */
+.arslanbehleem-cs-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.arslanbehleem-cs-eyebrow {
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--arslanbehleem-accent);
+    font-weight: 700;
 }
 .arslanbehleem-cs-about {
     margin: 0.75rem 0 0;
-    opacity: 0.8;
-    max-width: 60ch;
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    opacity: 0.9;
+    max-width: 58ch;
 }
 .arslanbehleem-cs-quote {
-    margin: 1.25rem 0 0;
-    padding: 0.25rem 0 0.25rem 1rem;
-    border-left: 3px solid var(--arslanbehleem-accent);
+    margin: 1.5rem 0 0;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-lg);
+    background: rgba(0, 0, 0, 0.22);
+    border-left: 3px solid var(--mono);
 }
-.arslanbehleem-cs-quote p { margin: 0; font-size: var(--text-lg); font-style: italic; }
+.arslanbehleem-cs-quote p { margin: 0; font-size: var(--text-lg); font-style: italic; line-height: 1.55; }
 .arslanbehleem-cs-quote cite {
     display: block;
-    margin-top: 0.5rem;
+    margin-top: 0.6rem;
     font-style: normal;
     font-size: var(--text-sm);
-    opacity: 0.65;
+    opacity: 0.7;
 }
-.arslanbehleem-cs-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+.arslanbehleem-cs-visit {
     margin-top: 1.25rem;
+    align-self: flex-start;
+    font-size: var(--text-sm);
+    color: var(--arslanbehleem-accent);
+    text-decoration: none;
 }
-.arslanbehleem-cs-stat {
-    padding: 0.6rem 1rem;
-    border-radius: var(--radius-md);
-    background: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-.arslanbehleem-cs-stat .v { font-weight: 800; color: var(--arslanbehleem-accent); font-size: var(--text-lg); }
-.arslanbehleem-cs-stat .l { font-size: var(--text-xs); opacity: 0.7; }
+.arslanbehleem-cs-visit:hover { text-decoration: underline; }
+/* controls under the card */
 .arslanbehleem-cs-controls {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 1rem;
-    padding: 0 1rem 1.25rem;
+    margin-top: 1rem;
 }
-.arslanbehleem-cs-arrow {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--color-white);
-    font: inherit;
-    cursor: pointer;
-    transition: var(--transition-fast);
+.arslanbehleem-cs-count {
+    font-size: var(--text-sm);
+    opacity: 0.6;
+    font-variant-numeric: tabular-nums;
+    min-width: 3.5rem;
 }
-.arslanbehleem-cs-arrow:hover { border-color: var(--arslanbehleem-accent); color: var(--arslanbehleem-accent); }
-.arslanbehleem-cs-dots { display: flex; gap: 0.5rem; }
-.arslanbehleem-cs-dot {
-    width: 36px;
-    height: 20px;
+.arslanbehleem-cs-count strong { color: var(--color-white); opacity: 1; }
+.arslanbehleem-cs-dots { display: flex; gap: 0.4rem; flex: 1; max-width: 300px; }
+#arslanbehleem-clientlist .arslanbehleem-cs-dot,
+#arslanbehleem-clientlist .arslanbehleem-cs-dot:hover,
+#arslanbehleem-clientlist .arslanbehleem-cs-dot:focus {
+    flex: 1;
+    max-width: 90px;
+    height: 24px;
     padding: 0;
     border: 0;
-    background: none;
+    border-radius: 0;
+    background: transparent;
     cursor: pointer;
     display: grid;
     align-items: center;
 }
 .arslanbehleem-cs-dot span {
     display: block;
-    height: 4px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.18);
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.16);
     overflow: hidden;
     position: relative;
+    transition: background var(--transition-fast);
 }
+.arslanbehleem-cs-dot:hover span { background: rgba(255, 255, 255, 0.32); }
 .arslanbehleem-cs-dot span::after {
     content: "";
     position: absolute;
@@ -1906,17 +1910,78 @@ section.arslanbehleem-sec {
 .arslanbehleem-cs-dot.is-active span::after {
     animation: arslanbehleem-cs-fill var(--cs-dur, 6s) linear forwards;
 }
-.arslanbehleem-cs.is-paused .arslanbehleem-cs-dot.is-active span::after { animation-play-state: paused; }
 @keyframes arslanbehleem-cs-fill { to { transform: scaleX(1); } }
+.arslanbehleem-cs-arrows { display: flex; gap: 0.5rem; }
+#arslanbehleem-clientlist .arslanbehleem-cs-arrow {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.85);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+#arslanbehleem-clientlist .arslanbehleem-cs-arrow:hover {
+    background: var(--arslanbehleem-accent);
+    border-color: var(--arslanbehleem-accent);
+    color: #0B1020;
+}
+#arslanbehleem-clientlist .arslanbehleem-cs-arrow:focus:not(:hover) {
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.85);
+}
+#arslanbehleem-clientlist .arslanbehleem-cs-arrow:focus-visible {
+    outline: 2px solid var(--arslanbehleem-accent);
+    outline-offset: 2px;
+}
 @media (prefers-reduced-motion: reduce) {
     .arslanbehleem-cs-track { transition: none; }
     .arslanbehleem-cs-dot.is-active span::after { animation: none; transform: scaleX(1); }
 }
+@media (min-width: 48em) {
+    .arslanbehleem-cs-brand, .arslanbehleem-cs-body { padding: 2.25rem; }
+    .arslanbehleem-cs-mono, .arslanbehleem-cs-logo { width: 96px; height: 96px; border-radius: 24px; font-size: 2.2rem; }
+}
 @media (min-width: 64em) {
-    .arslanbehleem-cs-slide { grid-template-columns: 0.8fr 1.2fr; gap: 3rem; }
-    .arslanbehleem-cs-brand { flex-direction: column; align-items: flex-start; }
-    .arslanbehleem-cs-mono, .arslanbehleem-cs-logo { width: 120px; height: 120px; border-radius: 28px; font-size: 2.6rem; }
-    .arslanbehleem-cs-name { font-size: var(--text-3xl); }
+    .arslanbehleem-cs-slide { grid-template-columns: 5fr 7fr; min-height: 340px; }
+    .arslanbehleem-cs-brand {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 1.5rem;
+        padding: 3rem;
+        border-bottom: 0;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .arslanbehleem-cs-mono, .arslanbehleem-cs-logo { width: 140px; height: 140px; border-radius: 32px; font-size: 3.2rem; }
+    .arslanbehleem-cs-name { font-size: 2.25rem; }
+    .arslanbehleem-cs-body { padding: 3rem 3.5rem; }
+    .arslanbehleem-cs-about { font-size: var(--text-xl); }
+}
+
+/* keep the site's global pink button:hover/focus off the brief form */
+##arslanbehleem-brief .arslanbehleem-btn:focus:not(:hover) {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-white);
+}
+#arslanbehleem-brief .arslanbehleem-btn--primary:focus:not(:hover) {
+    background: var(--arslanbehleem-accent);
+    color: #081015;
+}
+arslanbehleem-brief .arslanbehleem-chip:hover,
+#arslanbehleem-brief .arslanbehleem-chip:focus {
+    background: var(--arslanbehleem-card);
+    color: var(--color-white);
+}
+#arslanbehleem-brief .arslanbehleem-chip[aria-pressed="true"],
+#arslanbehleem-brief .arslanbehleem-chip[aria-pressed="true"]:hover,
+#arslanbehleem-brief .arslanbehleem-chip[aria-pressed="true"]:focus {
+    background: rgba(120, 245, 183, 0.16);
+    color: var(--arslanbehleem-accent);
 }
 
 /* Pricing */
@@ -2038,8 +2103,315 @@ section.arslanbehleem-sec {
 .arslanbehleem-brief-actions .arslanbehleem-btn { cursor: pointer; font: inherit; }
 #arslanbehleem-brief-status { min-height: 1.2em; margin: 0; }
 
-@media (min-width: 48em) {
+/* Contact: direct methods */
+.arslanbehleem-contact-left h2 { margin-top: 0.5rem; line-height: 1.1; }
+.arslanbehleem-methods {
+    margin-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.arslanbehleem-method {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.arslanbehleem-method-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem 0;
+    color: inherit;
+    text-decoration: none;
+}
+.arslanbehleem-method-label {
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.55;
+}
+.arslanbehleem-method-value {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    transition: color var(--transition-fast);
+}
+.arslanbehleem-method-main:hover .arslanbehleem-method-value { color: var(--arslanbehleem-accent); }
+.arslanbehleem-method-ext { opacity: 0.6; padding: 0 0.6rem; }
+#arslanbehleem-contact .arslanbehleem-method-copy,
+#arslanbehleem-contact .arslanbehleem-method-copy:focus {
+    font: inherit;
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+}
+#arslanbehleem-contact .arslanbehleem-method-copy:hover {
+    border-color: var(--arslanbehleem-accent);
+    color: var(--arslanbehleem-accent);
+    background: transparent;
+}
+.arslanbehleem-contact-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 1.25rem;
+    font-size: var(--text-sm);
+    opacity: 0.75;
+}
+.arslanbehleem-contact-notes span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.arslanbehleem-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--arslanbehleem-accent);
+    animation: arslanbehleem-pulse 2s infinite;
+}
+@keyframes arslanbehleem-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(120, 245, 183, 0.6); }
+    70% { box-shadow: 0 0 0 8px rgba(120, 245, 183, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(120, 245, 183, 0); }
+}
+.arslanbehleem-brief-actions .arslanbehleem-btn { flex: 1 1 auto; }
+
+@media (min-width: 64em) {
+    .arslanbehleem-contact-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: stretch; padding: 2.5rem; }
+}
+
+/* ===================================================================
+   33. SPACING + MOBILE LAYOUT
+   =================================================================== */
+
+/* Tighter rhythm between sections */
+:root { --section-padding: clamp(2rem, 4.5vw, 3.5rem); }
+.arslanbehleem-sec { padding-block: var(--section-padding); }
+.arslanbehleem-sec--slim { padding-block: 0 0.5rem; }
+.arslanbehleem-hero-grid {
+    padding-block: clamp(1.75rem, 6vw, 4.5rem);
+    min-height: 0;
+}
+
+/* Menu button (phones + tablets) */
+.arslanbehleem-nav-inner { position: relative; }
+#arslanbehleem-portfolio .arslanbehleem-menu-btn,
+#arslanbehleem-portfolio .arslanbehleem-menu-btn:hover,
+#arslanbehleem-portfolio .arslanbehleem-menu-btn:focus {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+}
+.arslanbehleem-menu-btn span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-white);
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+.arslanbehleem-nav.is-open .arslanbehleem-menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.arslanbehleem-nav.is-open .arslanbehleem-menu-btn span:nth-child(2) { opacity: 0; }
+.arslanbehleem-nav.is-open .arslanbehleem-menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 63.99em) {
+    .arslanbehleem-nav.is-open .arslanbehleem-nav-links {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 0;
+        right: 0;
+        padding: 0.75rem var(--container-padding) 1rem;
+        gap: 0.5rem;
+        background: rgba(11, 16, 32, 0.97);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+    .arslanbehleem-nav.is-open .arslanbehleem-nav-links .arslanbehleem-btn {
+        width: 100%;
+        font-size: var(--text-base);
+        padding: 0.75rem 1rem;
+    }
 }
 @media (min-width: 64em) {
-    .arslanbehleem-contact-grid { grid-template-columns: 0.9fr 1.1fr; align-items: start; }
+    #arslanbehleem-portfolio .arslanbehleem-menu-btn { display: none; }
+}
+
+/* Phones + tablets: showreel right after the headline and buttons */
+@media (max-width: 63.99em) {
+    .arslanbehleem-hero-grid { display: flex; flex-direction: column; gap: 0; }
+    .arslanbehleem-hero-grid > .arslanbehleem-reveal:first-child { display: contents; }
+    .arslanbehleem-hero-grid .arslanbehleem-eyebrow { order: 1; }
+    .arslanbehleem-hero-grid .arslanbehleem-h1 { order: 2; }
+    .arslanbehleem-hero-grid .arslanbehleem-sub { order: 3; }
+    .arslanbehleem-hero-grid .arslanbehleem-cta-row { order: 4; }
+    .arslanbehleem-hero-grid > .arslanbehleem-reveal:nth-child(2) { order: 5; margin-top: 1.25rem; }
+    .arslanbehleem-hero-grid .arslanbehleem-trust-row { order: 6; }
+    .arslanbehleem-hero-grid .arslanbehleem-stats { order: 7; }
+}
+
+/* Floating Hire me */
+.arslanbehleem-fab.arslanbehleem-fab--off {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px) scale(0.8);
+}
+
+/* Phones */
+@media (max-width: 47.99em) {
+    .arslanbehleem-fab { right: 0.75rem; bottom: 0.75rem; }
+    .arslanbehleem-fab .arslanbehleem-btn {
+        min-height: 38px;
+        padding: 0.45rem 0.9rem;
+        font-size: 0.8125rem;
+    }
+
+    /* Portfolio: 2 cards per row */
+    .arslanbehleem-workgrid { grid-template-columns: repeat(2, 1fr); gap: 0.625rem; }
+    .arslanbehleem-workgrid .arslanbehleem-thumb { aspect-ratio: 3 / 4; }
+    .arslanbehleem-workgrid .arslanbehleem-clickhint { display: none; }
+    .arslanbehleem-workgrid .arslanbehleem-workmeta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+        padding: 0.5rem 0.625rem 0.625rem;
+    }
+    .arslanbehleem-workgrid .arslanbehleem-workmeta strong { font-size: 0.8125rem; line-height: 1.25; }
+    .arslanbehleem-workgrid .arslanbehleem-badge { font-size: 0.625rem; padding: 0.2rem 0.45rem; }
+
+    /* Reviews + Pricing: side-swipe rows with a peek of the next card */
+    #arslanbehleem-testimonials .arslanbehleem-tgrid,
+    #arslanbehleem-pricing .arslanbehleem-grid-3 {
+        display: flex;
+        gap: 0.75rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        margin-inline: calc(-1 * var(--container-padding));
+        padding: 0.25rem var(--container-padding) 0.75rem;
+        scroll-padding-inline: var(--container-padding);
+        scrollbar-width: none;
+        contain: none;
+    }
+    #arslanbehleem-testimonials .arslanbehleem-tgrid::-webkit-scrollbar,
+    #arslanbehleem-pricing .arslanbehleem-grid-3::-webkit-scrollbar { display: none; }
+    #arslanbehleem-testimonials .arslanbehleem-tcard,
+    #arslanbehleem-pricing .arslanbehleem-price {
+        flex: 0 0 84%;
+        scroll-snap-align: start;
+        height: auto;
+    }
+    #arslanbehleem-pricing .arslanbehleem-price.arslanbehleem-reveal { opacity: 1; transform: none; }
+    .arslanbehleem-price-amount { font-size: 1.875rem; }
+}
+
+/* ===================================================================
+   34. MOBILE POLISH
+   =================================================================== */
+
+/* Desktop: showreel vertically centred next to the hero text */
+@media (min-width: 64em) {
+    .arslanbehleem-hero-grid { align-items: center; }
+}
+
+/* Phones + tablets: centred hero */
+@media (max-width: 63.99em) {
+    .arslanbehleem-hero-grid { text-align: center; }
+    .arslanbehleem-hero-grid .arslanbehleem-sub { margin-inline: auto; }
+    .arslanbehleem-hero-grid .arslanbehleem-cta-row,
+    .arslanbehleem-hero-grid .arslanbehleem-trust-row { justify-content: center; }
+    .arslanbehleem-hero-grid .arslanbehleem-trust-row { flex-wrap: nowrap; }
+    .arslanbehleem-hero-grid .arslanbehleem-stats { width: 100%; max-width: 560px; margin-inline: auto; }
+    .arslanbehleem-hero-grid > .arslanbehleem-reveal:nth-child(2) { width: 100%; max-width: 640px; margin-inline: auto; }
+
+    .arslanbehleem-toolrow { justify-content: center; }
+    .arslanbehleem-toolrow-label { flex-basis: 100%; text-align: center; margin: 0 0 0.25rem; }
+    #arslanbehleem-skills .arslanbehleem-hint { text-align: center; }
+}
+
+/* Phones */
+@media (max-width: 47.99em) {
+    /* trust badges only when all 3 fit on one line */
+    .arslanbehleem-hero-grid .arslanbehleem-trust-row { gap: 0.5rem; }
+    .arslanbehleem-hero-grid .arslanbehleem-cta-row { gap: 0.5rem; margin-top: 1.125rem; }
+    .arslanbehleem-hero-grid .arslanbehleem-sub { margin-bottom: 0; }
+
+    /* smaller buttons */
+    .arslanbehleem-btn {
+        min-height: 40px;
+        padding: 0.55rem 1rem;
+        font-size: 0.8125rem;
+    }
+    .arslanbehleem-cta-row .arslanbehleem-btn { padding: 0.55rem 1.1rem; }
+
+    /* portfolio header + compact category tabs in one row */
+    #arslanbehleem-work .arslanbehleem-lead { display: none; }
+    .arslanbehleem-filters {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 0.3rem;
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        scrollbar-width: none;
+    }
+    .arslanbehleem-filters::-webkit-scrollbar { display: none; }
+    .arslanbehleem-tab {
+        flex: 1 0 auto;
+        justify-content: center;
+        min-height: 34px;
+        padding: 0.3rem 0.5rem;
+        font-size: 0.6875rem;
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+    .arslanbehleem-tab .ico { display: none; }
+    .arslanbehleem-tab[aria-pressed="true"]::after { display: none; }
+
+    /* portfolio: vertical videos 2 per row, 16:9 videos full width */
+    .arslanbehleem-workgrid { grid-auto-flow: row dense; }
+    .arslanbehleem-workgrid .arslanbehleem-workitem[data-orientation="horizontal"] { grid-column: span 2; }
+    .arslanbehleem-workgrid .arslanbehleem-workitem[data-orientation="horizontal"] .arslanbehleem-thumb { aspect-ratio: 16 / 9; }
+    .arslanbehleem-workgrid .arslanbehleem-workitem[data-orientation="horizontal"] .arslanbehleem-workmeta {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    /* contact: drop the outer card, keep the brief panel */
+    #arslanbehleem-contact .arslanbehleem-contact-grid {
+        background: none;
+        border: 0;
+        padding: 0;
+        gap: 1.5rem;
+    }
+    .arslanbehleem-methods { margin-top: 1.25rem; }
+    .arslanbehleem-method-main { padding: 0.8rem 0; }
+    .arslanbehleem-method-value { font-size: var(--text-base); }
+    .arslanbehleem-contact-notes { margin-top: 1rem; font-size: var(--text-xs); }
+    .arslanbehleem-brief { padding: 1.125rem; }
+    .arslanbehleem-brief-title { font-size: var(--text-base); }
+    .arslanbehleem-brief-actions { flex-direction: column; }
+    .arslanbehleem-brief-actions .arslanbehleem-btn { width: 100%; }
+}
+@media (max-width: 29.99em) {
+    .arslanbehleem-hero-grid .arslanbehleem-trust-row { display: none; }
 }

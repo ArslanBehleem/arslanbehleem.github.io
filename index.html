@@ -64,7 +64,7 @@
     </script>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css?v=3">
+    <link rel="stylesheet" href="css/style.css?v=7">
 
     <!-- Open Graph (Social Sharing) -->
     <meta property="og:type" content="website">
@@ -96,7 +96,10 @@
                     <span>ARSLAN B.</span>
                     <span class="arslanbehleem-badge" style="margin-left:8px;">Portfolio</span>
                 </div>
-                <div class="arslanbehleem-nav-links" role="navigation" aria-label="Site">
+                <button type="button" class="arslanbehleem-menu-btn" aria-expanded="false" aria-controls="arslanbehleem-navlinks" aria-label="Open menu">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="arslanbehleem-nav-links" id="arslanbehleem-navlinks" role="navigation" aria-label="Site">
                     <a class="arslanbehleem-btn" href="#arslanbehleem-work">Portfolio</a>
                     <a class="arslanbehleem-btn" href="#arslanbehleem-clients">Clients</a>
                     <a class="arslanbehleem-btn" href="#arslanbehleem-testimonials">Reviews</a>
@@ -141,7 +144,7 @@
                 </div>
                 <div class="arslanbehleem-reveal">
                     <figure class="arslanbehleem-portrait arslanbehleem-reel">
-                        <iframe src="https://www.youtube-nocookie.com/embed/ey5eqSdhPyA?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=ey5eqSdhPyA&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;modestbranding=1" title="Arslan Behleem showreel" allow="autoplay; encrypted-media; picture-in-picture" loading="eager" tabindex="-1"></iframe>
+                        <iframe src="https://www.youtube-nocookie.com/embed/ey5eqSdhPyA?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=ey5eqSdhPyA&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;modestbranding=1" title="Arslan Behleem showreel" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" loading="eager" tabindex="-1"></iframe>
                         <a class="arslanbehleem-reel-cover arslanbehleem-lightbox-link" data-embed="youtube" data-src="https://www.youtube.com/embed/ey5eqSdhPyA?autoplay=1&amp;rel=0&amp;playsinline=1" href="https://www.youtube.com/watch?v=ey5eqSdhPyA" aria-label="Watch the showreel with sound">
                             <span class="arslanbehleem-reel-pill">🔊 Watch with sound</span>
                         </a>
@@ -170,11 +173,11 @@
             <div class="arslanbehleem-container">
                 <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap;">
                     <div>
-                        <h2>Portfolio</h2>
-                        <p class="arslanbehleem-lead">Click a category name to see videos from that category.</p>
+                        <h2 class="arslanbehleem-reveal">Portfolio</h2>
+                        <p class="arslanbehleem-lead arslanbehleem-reveal">Click a category name to see videos from that category.</p>
                     </div>
 
-                    <div class="arslanbehleem-filters" aria-label="Filters">
+                    <div class="arslanbehleem-filters arslanbehleem-reveal" aria-label="Filters">
                         <button class="arslanbehleem-tab" aria-pressed="true" data-tag="Short-form">
                             <span class="ico">⚡</span><span>Short-form</span>
                         </button>
@@ -206,17 +209,17 @@
         <!-- ============ CLIENTS (data lives in js/clients.js) ============ -->
         <section id="arslanbehleem-clients" class="arslanbehleem-sec">
             <div class="arslanbehleem-container">
-                <h2>Client spotlight</h2>
-                <p class="arslanbehleem-lead">Brands and teams who trust me with their videos.</p>
-                <div class="arslanbehleem-clients" id="arslanbehleem-clientlist"></div>
+                <h2 class="arslanbehleem-reveal">Client spotlight</h2>
+                <p class="arslanbehleem-lead arslanbehleem-reveal">Brands and teams who trust me with their videos.</p>
+                <div class="arslanbehleem-clients arslanbehleem-reveal" id="arslanbehleem-clientlist"></div>
             </div>
         </section>
 
         <!-- ============ TESTIMONIALS ============ -->
         <section id="arslanbehleem-testimonials" class="arslanbehleem-sec">
             <div class="arslanbehleem-container">
-                <h2>Reviews</h2>
-                <div class="arslanbehleem-tgrid">
+                <h2 class="arslanbehleem-reveal">Reviews</h2>
+                <div class="arslanbehleem-tgrid arslanbehleem-reveal">
                     <article class="arslanbehleem-tcard">
                         <div class="arslanbehleem-stars">★★★★★</div>
                         <p><strong>Podcast Video Editing</strong> <span class="arslanbehleem-hint">• Jan 24 2026</span></p>
@@ -254,8 +257,8 @@
         <!-- ============ PRICING ============ -->
         <section id="arslanbehleem-pricing" class="arslanbehleem-sec">
             <div class="arslanbehleem-container">
-                <h2>Pricing</h2>
-                <p class="arslanbehleem-lead">Simple rates, a free thumbnail with every video, and revisions until you are happy.</p>
+                <h2 class="arslanbehleem-reveal">Pricing</h2>
+                <p class="arslanbehleem-lead arslanbehleem-reveal">Simple rates, clear delivery times, and revisions until you are happy.</p>
                 <div class="arslanbehleem-grid-3">
                     <article class="arslanbehleem-card arslanbehleem-price arslanbehleem-reveal">
                         <div class="arslanbehleem-price-tag">⚡ Short-form</div>
@@ -264,7 +267,6 @@
                         <ul class="arslanbehleem-price-list">
                             <li>Hook-first editing &amp; captions</li>
                             <li>Sound design &amp; music</li>
-                            <li>Free thumbnail</li>
                             <li>Delivery in 24–48 hours</li>
                         </ul>
                         <div class="arslanbehleem-actions"><a class="arslanbehleem-btn arslanbehleem-btn--primary" href="#arslanbehleem-contact" data-package="Short-form">Start a project</a></div>
@@ -276,7 +278,6 @@
                         <ul class="arslanbehleem-price-list">
                             <li>Script-to-screen structure</li>
                             <li>Motion graphics &amp; animated text</li>
-                            <li>Free thumbnail</li>
                             <li>Delivery in 2–5 days</li>
                         </ul>
                         <div class="arslanbehleem-actions"><a class="arslanbehleem-btn arslanbehleem-btn--primary" href="#arslanbehleem-contact" data-package="Ads &amp; Promos">Get a quote</a></div>
@@ -288,7 +289,6 @@
                         <ul class="arslanbehleem-price-list">
                             <li>Retention-focused pacing</li>
                             <li>B-roll, graphics &amp; color grade</li>
-                            <li>Free thumbnail</li>
                             <li>Delivery in 3–7 days</li>
                         </ul>
                         <div class="arslanbehleem-actions"><a class="arslanbehleem-btn arslanbehleem-btn--primary" href="#arslanbehleem-contact" data-package="YouTube / Long-form">Get a quote</a></div>
@@ -302,34 +302,47 @@
         <section id="arslanbehleem-contact" class="arslanbehleem-sec">
             <div class="arslanbehleem-container">
                 <div class="arslanbehleem-card arslanbehleem-contact-grid arslanbehleem-reveal">
-                    <div>
-                        <h2>Let’s work together</h2>
-                        <p class="arslanbehleem-lead">Tell me what you need and get a quote within hours.</p>
-                        <ul class="arslanbehleem-price-list" style="margin-top:14px;">
-                            <li>Reply on WhatsApp, usually the same day</li>
-                            <li>Free thumbnail with every video</li>
-                            <li>Revisions until you are happy</li>
-                        </ul>
-                        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
-                            <a class="arslanbehleem-btn" target="_blank" rel="noreferrer" href="https://wa.link/8ils9e">Chat directly</a>
-                            <a class="arslanbehleem-btn" href="#arslanbehleem-work">View Portfolio</a>
+                    <div class="arslanbehleem-contact-left">
+                        <div class="arslanbehleem-cs-eyebrow">Contact</div>
+                        <h2>Let’s edit your <span class="arslanbehleem-head-accent">next video.</span></h2>
+                        <p class="arslanbehleem-lead">Send your footage link, channel, or idea and get a quote within hours.</p>
+                        <div class="arslanbehleem-methods">
+                            <div class="arslanbehleem-method">
+                                <a class="arslanbehleem-method-main" href="https://wa.link/8ils9e" target="_blank" rel="noreferrer">
+                                    <span class="arslanbehleem-method-label">WhatsApp</span>
+                                    <span class="arslanbehleem-method-value">+92 300 3436412</span>
+                                </a>
+                                <button type="button" class="arslanbehleem-method-copy" data-copy="+923003436412">Copy</button>
+                            </div>
+                            <div class="arslanbehleem-method">
+                                <a class="arslanbehleem-method-main" href="https://www.behance.net/ArslanBehleem" target="_blank" rel="noreferrer">
+                                    <span class="arslanbehleem-method-label">Behance</span>
+                                    <span class="arslanbehleem-method-value">behance.net/ArslanBehleem</span>
+                                </a>
+                                <span class="arslanbehleem-method-ext" aria-hidden="true">↗</span>
+                            </div>
+                            <div class="arslanbehleem-method">
+                                <a class="arslanbehleem-method-main arslanbehleem-lightbox-link" data-embed="youtube" data-src="https://www.youtube.com/embed/ey5eqSdhPyA?autoplay=1&amp;rel=0&amp;playsinline=1" href="https://www.youtube.com/watch?v=ey5eqSdhPyA">
+                                    <span class="arslanbehleem-method-label">Showreel</span>
+                                    <span class="arslanbehleem-method-value">Watch my best work</span>
+                                </a>
+                                <span class="arslanbehleem-method-ext" aria-hidden="true">▶</span>
+                            </div>
+                        </div>
+                        <div class="arslanbehleem-contact-notes">
+                            <span><i class="arslanbehleem-live-dot" aria-hidden="true"></i>Usually replies the same day</span>
+                            <span>Revisions until you are happy</span>
                         </div>
                     </div>
                     <form class="arslanbehleem-brief" id="arslanbehleem-brief" novalidate>
                         <div class="arslanbehleem-brief-title">Quick project brief</div>
-                        <div class="arslanbehleem-brief-label">What do you need?</div>
-                        <div class="arslanbehleem-chips" role="group" aria-label="Package">
-                            <button type="button" class="arslanbehleem-chip" aria-pressed="false" data-package="Short-form">⚡ Short-form</button>
-                            <button type="button" class="arslanbehleem-chip" aria-pressed="false" data-package="Ads &amp; Promos">🎯 Ads &amp; Promos</button>
-                            <button type="button" class="arslanbehleem-chip" aria-pressed="false" data-package="Motion Graphics">✨ Motion Graphics</button>
-                            <button type="button" class="arslanbehleem-chip" aria-pressed="false" data-package="YouTube / Long-form">🎬 YouTube / Long-form</button>
-                        </div>
+                        <p class="arslanbehleem-hint" style="margin:0 0 0.5rem;">Fill this in and it opens WhatsApp with your message ready to send.</p>
                         <label class="arslanbehleem-brief-label" for="arslanbehleem-brief-name">Name or channel</label>
                         <input class="arslanbehleem-input" id="arslanbehleem-brief-name" type="text" maxlength="80" placeholder="e.g. Sarah / @yourchannel" autocomplete="name">
                         <label class="arslanbehleem-brief-label" for="arslanbehleem-brief-details">Project details</label>
-                        <textarea class="arslanbehleem-input" id="arslanbehleem-brief-details" rows="4" maxlength="1200" placeholder="How many videos, length, style, footage link, deadline..."></textarea>
+                        <textarea class="arslanbehleem-input" id="arslanbehleem-brief-details" rows="6" maxlength="1200" placeholder="Type of video (shorts, ad, YouTube...), how many, length, style, footage link, and deadline"></textarea>
                         <div class="arslanbehleem-brief-actions">
-                            <button type="submit" class="arslanbehleem-btn arslanbehleem-btn--primary">Send via WhatsApp</button>
+                            <button type="submit" class="arslanbehleem-btn arslanbehleem-btn--primary">Send via WhatsApp ↗</button>
                             <button type="button" class="arslanbehleem-btn" id="arslanbehleem-brief-copy">Copy brief</button>
                         </div>
                         <p class="arslanbehleem-hint" id="arslanbehleem-brief-status" aria-live="polite"></p>
@@ -357,12 +370,12 @@
         <div class="arslanbehleem-lightbox" id="arslanbehleem-lightbox" aria-modal="true" role="dialog" aria-label="Video popup">
             <div class="arslanbehleem-lightbox-inner">
                 <button class="arslanbehleem-lightbox-close" type="button" aria-label="Close">✕</button>
-                <iframe id="arslanbehleem-lightbox-frame" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                <iframe id="arslanbehleem-lightbox-frame" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
 
         <!-- ============ SCRIPTS ============ -->
-        <script src="js/clients.js?v=3" defer></script>
+        <script src="js/clients.js?v=6" defer></script>
         <script src="js/script.js?v=3" defer></script>
     </section>
 </body>
