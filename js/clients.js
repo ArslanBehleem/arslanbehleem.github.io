@@ -1,54 +1,7 @@
 /* =====================================================================
-   CLIENT SPOTLIGHT (auto slider) + QUICK BRIEF FORM
-   ---------------------------------------------------------------------
-   To add a client, copy one block in AB_CLIENTS and change it.
-   Only "name" is required; leave any other field as '' to hide it.
-   - name:     client / brand name
-   - type:     what kind of business, e.g. 'Futsal club'
-   - location: city / country, e.g. 'Italy'
-   - link:     their website or social page (adds a "Visit" link)
-   - logo:     image URL of their logo; if empty, their initials are shown
-   - color:    brand color for the initials and panel, e.g. '#E63946'
-   - about:    one or two sentences about the client (who they are)
-   - quote:    their testimonial, word for word (shown only if filled in)
-   - author:   who said it, e.g. 'Marco R., Club Manager'
+   CLIENT SPOTLIGHT SLIDER, MENU, SHOWREEL, QUICK BRIEF FORM (logic only)
+   Client and video data live in js/data.js
    ===================================================================== */
-
-var AB_CLIENTS = [
-	{
-		name: 'Longobarda Futsal Club',
-		type: 'Futsal club',
-		location: 'Italy',
-		link: '',
-		logo: '',
-		color: '#E63946',
-		about: 'An Italian futsal club backed by local businesses, sponsors and brand ambassadors who support the team on and off the court.',
-		quote: '',
-		author: ''
-	},
-	{
-		name: 'Ushuaia Pro',
-		type: 'Sports brand',
-		location: '',
-		link: '',
-		logo: '',
-		color: '#7AB8FF',
-		about: 'A sports brand selling performance footwear and gear to active, everyday athletes.',
-		quote: '',
-		author: ''
-	},
-	{
-		name: 'Nature Gran',
-		type: 'Food brand',
-		location: '',
-		link: '',
-		logo: '',
-		color: '#F4A261',
-		about: 'A healthy snack brand making granola bars and cereals from oats, seeds and nuts.',
-		quote: '',
-		author: ''
-	}
-];
 
 var AB_WHATSAPP_NUMBER = '923003436412';
 var AB_SLIDE_SECONDS = 6;
