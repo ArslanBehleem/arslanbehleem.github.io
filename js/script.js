@@ -80,7 +80,6 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 // ---------------- Work data ----------------
 var ABPORTFOLIO_ITEMS = [
-	{ tag:'Short-form', title:'Showreel', href:'https://www.youtube.com/watch?v=_3AxLe3nSpY', orientation:'horizontal' },
 	{ tag:'Short-form', title:'Funnel Breakdown', href:'https://www.youtube.com/shorts/zT6SRGPZ8A4', orientation:'vertical' },
 	{ tag:'Short-form', title:'Anxiety Attacks', href:'https://www.youtube.com/shorts/uPZapV5z8H4', orientation:'vertical' },
 	{ tag:'Short-form', title:'Spotify Growth 01', href:'https://www.youtube.com/shorts/2xK8lbvzpFg', orientation:'vertical' },
@@ -112,13 +111,13 @@ var ABPORTFOLIO_ITEMS = [
 	{ tag:'Motion', title:'Token Fabric Launch Promo', href:'https://www.youtube.com/watch?v=wMyaErob5z8', orientation:'horizontal' },
 	{ tag:'Motion', title:'Nosh App Tutorial', href:'https://www.youtube.com/watch?v=mzoV1G636Pw', orientation:'horizontal' },
 	
-	{ tag:'YouTube', title:'Introduction', href:'https://www.youtube.com/watch?v=XFCgR9nfL8I', orientation:'horizontal' },
+	{ tag:'YouTube', title:'Almost 30 Podcast', href:'https://www.youtube.com/watch?v=Upi7iUfl3R8', orientation:'horizontal' },
 ];
 
 var state = {
 	tag: 'Short-form',
 	page: 1,
-	pageSize: 9
+	pageSize: 6
 };
 
 var gridEl = document.getElementById('arslanbehleem-workgrid');
