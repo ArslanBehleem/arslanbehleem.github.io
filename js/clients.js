@@ -161,6 +161,56 @@ var AB_SLIDE_SECONDS = 6;
 		go(0);
 	}
 
+	/* ---------- Hero showreel: cover YouTube's start-up UI with a poster ---------- */
+	var reel = document.querySelector('.arslanbehleem-reel');
+	if (reel && document.getElementById('arslanbehleem-reel-frame')) {
+		var reelReady = false, reelTimer = null;
+		var showPoster = function () { clearTimeout(reelTimer); reel.classList.remove('is-playing'); };
+		var hidePosterSoon = function () {
+			clearTimeout(reelTimer);
+			reelTimer = setTimeout(function () { reel.classList.add('is-playing'); }, 2600);
+		};
+		var prevReady = window.onYouTubeIframeAPIReady;
+		window.onYouTubeIframeAPIReady = function () {
+			if (typeof prevReady === 'function') prevReady();
+			new YT.Player('arslanbehleem-reel-frame', {
+				events: {
+					onReady: function (e) { reelReady = true; e.target.mute(); e.target.playVideo(); },
+					onStateChange: function (e) {
+						if (e.data === 1) hidePosterSoon();      // playing
+						else if (e.data === 0) showPoster();     // ended (before the loop restarts)
+					}
+				}
+			});
+		};
+		var api = document.createElement('script');
+		api.src = 'https://www.youtube.com/iframe_api';
+		api.async = true;
+		document.head.appendChild(api);
+		// if the YouTube API cannot load at all, don't hide the video behind the poster forever
+		setTimeout(function () { if (!reelReady) reel.classList.add('is-playing'); }, 7000);
+	}
+
+	/* ---------- Nav: highlight the section on screen ---------- */
+	var navLinks = Array.prototype.slice.call(document.querySelectorAll('.arslanbehleem-nav-links a[href^="#"]'));
+	if (navLinks.length && 'IntersectionObserver' in window) {
+		var byId = {};
+		navLinks.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+		var spy = new IntersectionObserver(function (entries) {
+			entries.forEach(function (en) {
+				if (!en.isIntersecting) return;
+				navLinks.forEach(function (a) { a.classList.remove('is-current'); a.removeAttribute('aria-current'); });
+				var link = byId[en.target.id];
+				if (link) { link.classList.add('is-current'); link.setAttribute('aria-current', 'true'); }
+			});
+		}, { rootMargin: '-45% 0px -50% 0px' });
+		Object.keys(byId).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+		var hero = document.querySelector('.arslanbehleem-hero');
+		if (hero) new IntersectionObserver(function (en) {
+			if (en[0].isIntersecting) navLinks.forEach(function (a) { a.classList.remove('is-current'); a.removeAttribute('aria-current'); });
+		}, { rootMargin: '-45% 0px -50% 0px' }).observe(hero);
+	}
+
 	/* ---------- Mobile menu ---------- */
 	var nav = document.querySelector('.arslanbehleem-nav');
 	var menuBtn = document.querySelector('.arslanbehleem-menu-btn');
