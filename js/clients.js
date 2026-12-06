@@ -136,12 +136,19 @@ var AB_SLIDE_SECONDS = 6;
 				}
 			});
 		};
-		var api = document.createElement('script');
-		api.src = 'https://www.youtube.com/iframe_api';
-		api.async = true;
-		document.head.appendChild(api);
-		// if the YouTube API cannot load at all, don't hide the video behind the poster forever
-		setTimeout(function () { if (!reelReady) reel.classList.add('is-playing'); }, 7000);
+		// start YouTube's player only after the page itself has loaded (the poster shows meanwhile)
+		var startReel = function () {
+			var frame = document.getElementById('arslanbehleem-reel-frame');
+			if (frame.getAttribute('data-src') && !frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
+			var api = document.createElement('script');
+			api.src = 'https://www.youtube.com/iframe_api';
+			api.async = true;
+			document.head.appendChild(api);
+			// if the YouTube API cannot load at all, don't hide the video behind the poster forever
+			setTimeout(function () { if (!reelReady) reel.classList.add('is-playing'); }, 8000);
+		};
+		if (document.readyState === 'complete') setTimeout(startReel, 300);
+		else window.addEventListener('load', function () { setTimeout(startReel, 300); });
 	}
 
 	/* ---------- Nav: highlight the section on screen ---------- */
