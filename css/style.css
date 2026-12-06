@@ -750,7 +750,7 @@ header.site-header {
     overflow: hidden;
 }
 
-header.arslanbehleem-hero,
+.arslanbehleem-hero,
 section.arslanbehleem-sec {
     scroll-margin-top: 64px;
 }
@@ -923,7 +923,7 @@ section.arslanbehleem-sec {
 
 .arslanbehleem-hint {
     font-size: var(--text-sm);
-    opacity: 0.75;
+    opacity: 0.82;
 }
 
 .arslanbehleem-card .arslanbehleem-actions {

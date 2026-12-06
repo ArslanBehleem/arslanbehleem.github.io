@@ -257,6 +257,39 @@ var AB_SLIDE_SECONDS = 6;
 		});
 	});
 
+	// Phone back button closes an open video instead of leaving the page
+	var lb = document.getElementById('arslanbehleem-lightbox');
+	// Load popup videos without adding entries to the browser history
+	var lbFrame = document.getElementById('arslanbehleem-lightbox-frame');
+	var srcProp = window.HTMLIFrameElement && Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'src');
+	if (lbFrame && srcProp && srcProp.set) {
+		Object.defineProperty(lbFrame, 'src', {
+			configurable: true,
+			get: function () { return srcProp.get.call(lbFrame); },
+			set: function (v) {
+				var parent = lbFrame.parentNode, next = lbFrame.nextSibling;
+				if (parent) parent.removeChild(lbFrame);
+				srcProp.set.call(lbFrame, v);
+				if (parent) parent.insertBefore(lbFrame, next);
+			}
+		});
+	}
+	if (lb && window.history && history.pushState && 'MutationObserver' in window) {
+		var lbOpen = false;
+		new MutationObserver(function () {
+			var now = lb.classList.contains('open');
+			if (now === lbOpen) return;
+			lbOpen = now;
+			if (now) history.pushState({ abVideo: 1 }, '');
+			else if (history.state && history.state.abVideo) history.back();
+		}).observe(lb, { attributes: true, attributeFilter: ['class'] });
+		window.addEventListener('popstate', function () {
+			if (!lbOpen) return;
+			var x = lb.querySelector('.arslanbehleem-lightbox-close');
+			if (x) x.click();
+		});
+	}
+
 	function fallbackCopy(text) {
 		var ta = document.createElement('textarea');
 		ta.value = text;

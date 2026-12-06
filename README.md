@@ -1,21 +1,22 @@
-## About the Site
-This is my personal portfolio website showcasing selected video editing work.
-Built to let visitors preview projects quickly without unnecessary navigation.
+# Arslan Behleem – Video Editor Portfolio
 
-## What This Portfolio Highlights
-- YouTube & long-form editing
-- Shorts, Reels, and TikToks
-- Ads, promos, and branded content
-- Motion graphics and clean visual pacing
-- Retention-first editing decisions
+Live site: https://arslanbehleem.github.io/
 
-## Key Features
-- Category-based portfolio layout
-- Inline video previews
-- Mobile-first responsive design
-- Simple, fast, static structure
+Portfolio of selected video editing work: YouTube and long-form, Shorts, Reels and TikToks, ads and promos, and motion graphics.
 
-## Contact & Links
-- 🎬 Intro Video: [Click to watch](https://youtu.be/XFCgR9nfL8I)  
-- 🎨 Behance Portfolio: [View my work](https://www.behance.net/ArslanBehleem)  
-- 💬 WhatsApp Contact: [Start a conversation](https://wa.link/8ils9e)
+## Features
+- Showreel in the hero, category tabs with 6 videos per page, videos open in a popup
+- Client spotlight slider, reviews, pricing
+- Quick project brief that opens WhatsApp with the message ready
+- Mobile-first layout, static files only (GitHub Pages)
+
+## Editing content
+- Videos and clients: `js/data.js` (`ABPORTFOLIO_ITEMS`, `AB_CLIENTS`)
+- Page text: `index.html`
+- Styles: `css/style.css`
+- After changing a CSS/JS file, bump its `?v=` number in `index.html` so browsers load the new version.
+
+## Contact
+- Showreel: https://www.youtube.com/watch?v=ey5eqSdhPyA
+- Behance: https://www.behance.net/ArslanBehleem
+- WhatsApp: https://wa.link/8ils9e
