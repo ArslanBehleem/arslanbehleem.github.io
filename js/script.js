@@ -78,28 +78,29 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 	observer.observe(contactSection);
 })();
 
-// ---------------- Work data ----------------
-// The video list lives in js/data.js
-var ABPORTFOLIO_ITEMS = window.ABPORTFOLIO_ITEMS || [];
+// ---------------- Work finder ----------------
+// Videos, types and niches live in js/data.js
+var ABPORTFOLIO_ITEMS = (window.ABPORTFOLIO_ITEMS || []).filter(function(it) { return it.href; });
 
-var state = {
-	tag: 'Short-form',
-	page: 1,
-	pageSize: 6
-};
+var state = { type: '', niche: '', q: '', page: 1, pageSize: 8 };
 
 var gridEl = document.getElementById('arslanbehleem-workgrid');
+var typesEl = document.getElementById('arslanbehleem-types');
+var nichesEl = document.getElementById('arslanbehleem-niches');
+var searchEl = document.getElementById('arslanbehleem-search');
+var countEl = document.getElementById('arslanbehleem-count');
+var clearEl = document.getElementById('arslanbehleem-clear');
 
 function getYouTubeId(url) {
 	var watchMatch = url.match(/[?&]v=([^&#]+)/);
 	if (watchMatch) return watchMatch[1];
-	
+
 	var shortsMatch = url.match(/\/shorts\/([^?&#]+)/);
 	if (shortsMatch) return shortsMatch[1];
-	
+
 	var shortLink = url.match(/youtu\.be\/([^?&#\/]+)/);
 	if (shortLink) return shortLink[1];
-	
+
 	return null;
 }
 
@@ -110,150 +111,160 @@ function elementsReady() {
 	return false;
 }
 
-function getThumb(item) {
-	var id = getYouTubeId(item.href);
-	if (id) {
-		var thumbnailUrl = 'https://i.ytimg.com/vi_webp/' + id + '/sddefault.webp';
-		return {
-			type: 'image',
-			url: thumbnailUrl,
-			fallbackUrl: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg',
-			embed: 'https://www.youtube.com/embed/' + id + '?rel=0&playsinline=1'
-		};
-	}
-	return {
-		type: 'generated',
-		embed: item.href
-	};
+function esc(s) {
+	return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+		return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+	});
+}
+function plain(s) { return String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+function slug(s) { return plain(s).replace(/ /g, '-'); }
+function places(item) {
+	return item.in.map(function(p) {
+		var x = p.split(' > ');
+		return { type: x[0], niche: x[1] };
+	});
+}
+function inPlace(item, type, niche) {
+	return places(item).some(function(p) {
+		return (!type || p.type === type) && (!niche || p.niche === niche);
+	});
+}
+// Every typed word has to start a word in the video's title, client, niche or extra words
+function matches(item, q) {
+	var hay = ' ' + plain([item.title, item.client, item.in.join(' '), item.words].join(' '));
+	return plain(q).split(' ').every(function(w) {
+		if (w.length > 3 && w.slice(-1) === 's') w = w.slice(0, -1);
+		return hay.indexOf(' ' + w) !== -1;
+	});
+}
+function count(type, niche) {
+	return ABPORTFOLIO_ITEMS.filter(function(it) { return inPlace(it, type, niche); }).length;
+}
+function results() {
+	return ABPORTFOLIO_ITEMS.filter(function(it) {
+		return state.q ? matches(it, state.q) : inPlace(it, state.type, state.niche);
+	});
+}
+function nichesOf(type) {
+	var seen = [];
+	(window.AB_TYPES || []).forEach(function(t) {
+		if (type && t !== type) return;
+		ABPORTFOLIO_ITEMS.forEach(function(it) {
+			places(it).forEach(function(p) {
+				if (p.type === t && !seen.some(function(s) { return s.niche === p.niche; })) seen.push(p);
+			});
+		});
+	});
+	return seen;
 }
 
 function render() {
-	var list = ABPORTFOLIO_ITEMS.filter(function(it) {
-		return it.tag === state.tag;
-	});if (window.elementsReady && !elementsReady()) return;
+	if (!gridEl) return;
+	if (window.elementsReady && !elementsReady()) return;
+	var list = results();
 	var totalPages = Math.max(1, Math.ceil(list.length / state.pageSize));
 	if (state.page > totalPages) state.page = totalPages;
 	var start = (state.page - 1) * state.pageSize;
-	var pageItems = list.slice(start, start + state.pageSize);
 
-	gridEl.innerHTML = pageItems.map(function(item) {
-		var th = getThumb(item);
-		var thumbDiv = th.type === 'image' ?
-			'<div class="arslanbehleem-thumb arslanbehleem-thumb--image" style="background-image:url(' + th.url + ');" ' + 
-			(th.fallbackUrl ? 'data-fallback="' + th.fallbackUrl + '"' : '') + '>\
-           <span class="arslanbehleem-clickhint">Click to watch</span>\
-         </div>' :
-			'<div class="arslanbehleem-thumb" style="background: radial-gradient(500px 300px at 30% 20%, rgba(122,184,255,.25), transparent), radial-gradient(400px 260px at 80% 70%, rgba(120,245,183,.22), transparent);">\
-           <span class="arslanbehleem-clickhint">Click to watch</span>\
-         </div>';
-		return '<a class="arslanbehleem-workitem arslanbehleem-reveal arslanbehleem-lightbox-link" href="' + item.href + '" data-embed="auto" data-embed-src="' + th.embed + '" data-orientation="' + item.orientation + '" aria-label="Open ' + item.title + '">\
-      ' + thumbDiv + '\
-      <div class="arslanbehleem-workmeta"><strong>' + item.title + '</strong><span class="arslanbehleem-badge">' + item.tag + '</span></div>\
-    </a>';
+	typesEl.innerHTML = [''].concat(window.AB_TYPES || []).map(function(t) {
+		var on = !state.q && state.type === t;
+		return '<button type="button" class="arslanbehleem-tab" data-work-type="' + esc(t) + '" aria-pressed="' + on + '">' + (esc(t) || 'All') + ' <span>' + count(t) + '</span></button>';
 	}).join('');
 
-	$all('.arslanbehleem-reveal', gridEl).forEach(function(el) {
-		el.classList.add('in');
-	});
+	nichesEl.innerHTML = nichesOf(state.type).map(function(p) {
+		var on = !state.q && state.niche === p.niche;
+		return '<button type="button" class="ab-niche" data-work-niche="' + esc(p.niche) + '" aria-pressed="' + on + '">' + esc(p.niche) + ' <span>' + count(state.type, p.niche) + '</span></button>';
+	}).join('');
 
-	$all('.arslanbehleem-thumb--image[data-fallback]', gridEl).forEach(function(thumb) {
-		var img = new Image();
-		var fallbackUrl = thumb.getAttribute('data-fallback');
-		
-		img.onload = function() {
-		};
-		
+	var what = state.q ? ' for “' + state.q + '”' : state.niche ? ' in ' + state.niche : state.type ? ' in ' + state.type : '';
+	countEl.textContent = list.length + (list.length === 1 ? ' video' : ' videos') + what;
+	clearEl.hidden = !what;
+
+	gridEl.innerHTML = list.slice(start, start + state.pageSize).map(function(item) {
+		var id = getYouTubeId(item.href);
+		var wide = item.orientation === 'horizontal';
+		var niche = places(item).filter(function(p) {
+			return (!state.type || p.type === state.type) && (!state.niche || p.niche === state.niche);
+		})[0] || places(item)[0];
+		return '<a class="arslanbehleem-workitem arslanbehleem-lightbox-link" href="' + esc(item.href) + '" data-embed-src="https://www.youtube.com/embed/' + id + '?autoplay=1&amp;rel=0&amp;playsinline=1" data-orientation="' + item.orientation + '" aria-label="Watch ' + esc(item.title) + '">' +
+			'<div class="arslanbehleem-thumb"><img src="https://i.ytimg.com/vi_webp/' + id + (wide ? '/maxresdefault' : '/sddefault') + '.webp" data-fallback="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" decoding="async"></div>' +
+			'<div class="arslanbehleem-workmeta"><strong>' + esc(item.title) + '</strong><span>' + esc(niche.niche) + '</span></div></a>';
+	}).join('') || '<div class="ab-empty"><p>No video for “' + esc(state.q) + '” here yet. Tell me what you need and I’ll send something close.</p><a class="arslanbehleem-btn" href="#arslanbehleem-contact">Ask for a sample</a></div>';
+
+	$all('img[data-fallback]', gridEl).forEach(function(img) {
 		img.onerror = function() {
-			if (fallbackUrl) {
-				thumb.style.backgroundImage = 'url(' + fallbackUrl + ')';
-			}
+			img.onerror = null;
+			img.src = img.getAttribute('data-fallback');
 		};
-		
-		var bgImage = thumb.style.backgroundImage;
-		var urlMatch = bgImage.match(/url\(['"]?([^'"]+)['"]?\)/);
-		if (urlMatch && urlMatch[1]) {
-			img.src = urlMatch[1];
-		}
 	});
 
-	var list2 = ABPORTFOLIO_ITEMS.filter(function(it) {
-		return it.tag === state.tag;
-	});
-	var total2 = Math.max(1, Math.ceil(list2.length / state.pageSize));
-	var info = document.getElementById('arslanbehleem-pageinfo');
-	if (info) info.textContent = 'Page ' + state.page + ' of ' + total2;
-	var prev = document.getElementById('arslanbehleem-prev');
-	if (prev) prev.disabled = state.page <= 1;
-	var next = document.getElementById('arslanbehleem-next');
-	if (next) next.disabled = state.page >= total2;
+	document.getElementById('arslanbehleem-pageinfo').textContent = 'Page ' + state.page + ' of ' + totalPages;
+	prevBtn.disabled = state.page <= 1;
+	nextBtn.disabled = state.page >= totalPages;
+	prevBtn.parentNode.hidden = totalPages < 2;
 }
-
-(function() {
-	var shortBtn = document.querySelector('#arslanbehleem-work .arslanbehleem-tab[data-tag="Short-form"]');
-	if (shortBtn) {
-		$all('#arslanbehleem-work .arslanbehleem-tab').forEach(function(b) {
-			b.setAttribute('aria-pressed', 'false');
-		});
-		shortBtn.setAttribute('aria-pressed', 'true');
-		state.tag = 'Short-form';
-	}
-
-	$all('#arslanbehleem-work .arslanbehleem-tab').forEach(function(btn) {
-		btn.addEventListener('click', function() {
-			$all('#arslanbehleem-work .arslanbehleem-tab').forEach(function(b) {
-				b.setAttribute('aria-pressed', 'false');
-			});
-			btn.setAttribute('aria-pressed', 'true');
-			state.tag = btn.getAttribute('data-tag');
-			state.page = 1;
-			render();
-		});
-	});
-})();
 
 var prevBtn = document.getElementById('arslanbehleem-prev');
 var nextBtn = document.getElementById('arslanbehleem-next');
 
-function scrollToWork() {
-	var workSection = document.querySelector('#arslanbehleem-work');
-	if (workSection) {
-		var nav = document.querySelector('#arslanbehleem-portfolio .arslanbehleem-nav');
-		var offset = (nav ? nav.offsetHeight : 0) + 10;
-		var rect = workSection.getBoundingClientRect();
-		var y = window.pageYOffset + rect.top - offset;
-		window.scrollTo({
-			top: y,
-			behavior: 'smooth'
-		});
+function scrollToWork(how) {
+	var target = document.getElementById('arslanbehleem-work');
+	var nav = document.querySelector('.arslanbehleem-nav');
+	window.scrollTo({
+		top: target.getBoundingClientRect().top + window.pageYOffset - (nav ? nav.offsetHeight : 0),
+		behavior: how === 'now' ? 'auto' : 'smooth'
+	});
+}
+
+// Change what is shown, and keep it in the address so a filtered view can be sent as a link:
+// ?work=sports, ?work=motion-design or ?find=podcast
+function show(type, niche, q) {
+	state.type = type;
+	state.niche = niche;
+	state.q = q;
+	state.page = 1;
+	if (searchEl && plain(searchEl.value) !== plain(q)) searchEl.value = q;
+	var query = q ? '?find=' + encodeURIComponent(q) : (niche || type) ? '?work=' + slug(niche || type) : '';
+	if (window.history && history.replaceState) {
+		try { history.replaceState(history.state, '', location.pathname + query); } catch (e) {}
 	}
+	render();
 }
 
-if (prevBtn) {
-	prevBtn.addEventListener('click', function() {
-		if (state.page > 1) {
-			state.page--;
-			render();
+if (gridEl) {
+	document.addEventListener('click', function(e) {
+		var b = e.target.closest && e.target.closest('[data-work-type],[data-work-niche],[data-work-find]');
+		if (!b) return;
+		var inFinder = typesEl.contains(b) || nichesEl.contains(b);
+		var key = b.hasAttribute('data-work-type') ? 'data-work-type' : b.hasAttribute('data-work-niche') ? 'data-work-niche' : 'data-work-find';
+		var val = b.getAttribute(key);
+		if (key === 'data-work-type') show(val, '', '');
+		else if (key === 'data-work-niche') show(state.q ? '' : state.type, !state.q && state.niche === val ? '' : val, '');
+		else show('', '', val);
+		if (inFinder) {
+			var again = (key === 'data-work-type' ? typesEl : nichesEl).querySelector('[' + key + '="' + val + '"]');
+			if (again) again.focus({ preventScroll: true });
+		} else {
+			e.preventDefault();
 			scrollToWork();
 		}
 	});
-}
 
-if (nextBtn) {
-	nextBtn.addEventListener('click', function() {
-		var list = ABPORTFOLIO_ITEMS.filter(function(it) {
-			return it.tag === state.tag;
-		});
-		var totalPages = Math.max(1, Math.ceil(list.length / state.pageSize));
-		
-		if (state.page < totalPages) {
-			state.page++;
-			render();
-			scrollToWork();
-		}
-	});
-}
+	searchEl.addEventListener('input', function() { show('', '', searchEl.value.trim()); });
+	clearEl.addEventListener('click', function() { show('', '', ''); searchEl.focus({ preventScroll: true }); });
+	prevBtn.addEventListener('click', function() { state.page--; render(); scrollToWork(); });
+	nextBtn.addEventListener('click', function() { state.page++; render(); scrollToWork(); });
 
-render();
+	(function() {
+		var p = new URLSearchParams(location.search);
+		var want = p.get('work'), find = p.get('find');
+		if (find) state.q = searchEl.value = find;
+		(window.AB_TYPES || []).forEach(function(t) { if (want === slug(t)) state.type = t; });
+		if (want && !state.type) nichesOf('').forEach(function(n) { if (want === slug(n.niche)) state.niche = n.niche; });
+		render();
+		if (state.q || state.type || state.niche) scrollToWork('now');
+	})();
+}
 
 (function() {
 	var lb = document.getElementById('arslanbehleem-lightbox');
@@ -274,7 +285,7 @@ render();
 			inner.style.aspectRatio = '9 / 16';
 			inner.style.maxHeight = '85vh';
 		} else {
-			inner.style.width = 'min(var(--container-max-width), 92vw)';
+			inner.style.width = 'min(var(--container-max-width), 92vw, 142vh)';
 			inner.style.height = 'auto';
 			inner.style.aspectRatio = '16 / 9';
 			inner.style.maxHeight = '85vh';

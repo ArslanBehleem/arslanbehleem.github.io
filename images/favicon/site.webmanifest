@@ -1,14 +1,14 @@
 {
   "name": "Arslan Behleem – Video Editor",
   "short_name": "Arslan B.",
-  "description": "Portfolio of Arslan Behleem, freelance video editor for YouTube, Shorts, Reels and ads.",
+  "description": "Portfolio of Arslan Behleem, video editor and motion designer.",
   "start_url": "/",
   "scope": "/",
   "icons": [
     { "src": "/images/favicon/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/images/favicon/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
   ],
-  "theme_color": "#0B1020",
-  "background_color": "#0B1020",
+  "theme_color": "#0A1226",
+  "background_color": "#0A1226",
   "display": "standalone"
 }
