@@ -17,12 +17,13 @@
    - words:       extra words people may search for
    --------------------------------------------------------------------- */
 var ABPORTFOLIO_ITEMS = [
-	{ title:'The Ponzi Coupon', href:'', orientation:'horizontal', in:['Long Form > History Documentary'], client:'', words:'faceless youtube documentary history true crime archive maps finance' },
+	{ title:'The Ponzi Coupon', href:'https://www.youtube.com/watch?v=xjMIAKCRpVw', orientation:'horizontal', in:['Long Form > History Documentary'], client:'', words:'faceless youtube documentary history true crime archive maps finance' },
 	{ title:'Token Fabric Launch Promo', href:'https://www.youtube.com/watch?v=wMyaErob5z8', orientation:'horizontal', in:['Motion Design > SaaS And Product Launch'], client:'Token Fabric', words:'crypto nft web3 software app animation startup' },
 	{ title:'Nature Gran Cereals', href:'https://www.youtube.com/shorts/2Y9zhGOU8_U', orientation:'vertical', in:['Ads > Food And Drink','Ads > Product'], client:'Nature Gran', words:'snack breakfast packaging ecommerce' },
 	{ title:'Stanley Meyer Story', href:'https://www.youtube.com/shorts/wJQNGpn_87E', orientation:'vertical', in:['Short Form > Documentary Shorts'], client:'', words:'history mystery inventor faceless explainer story car' },
 	{ title:'Almost 30 Podcast', href:'https://www.youtube.com/watch?v=Upi7iUfl3R8', orientation:'horizontal', in:['Long Form > Podcast'], client:'Almost 30', words:'interview full episode youtube wellness health' },
 	{ title:'ReelRise App Showcase', href:'https://www.youtube.com/shorts/c2bVSSn38AU', orientation:'vertical', in:['Ads > Apps And Services','Motion Design > App Demo'], client:'ReelRise', words:'mobile software ai ugc promo' },
+	{ title:'Baxtel Data Center Podcast', href:'https://www.youtube.com/watch?v=D1j5mM9kSPs', orientation:'horizontal', in:['Long Form > Podcast'], client:'Baxtel', words:'interview episode youtube tech data center business' },
 	{ title:'Senda Athletics', href:'https://www.youtube.com/shorts/y4I0nt2Xzk4', orientation:'vertical', in:['Ads > Sports','Ads > Product'], client:'Senda Athletics', words:'football soccer futsal ball shoes ecommerce' },
 	{ title:'Funnel Breakdown', href:'https://www.youtube.com/shorts/zT6SRGPZ8A4', orientation:'vertical', in:['Short Form > Talking Head'], client:'', words:'business marketing sales coach reel captions' },
 	{ title:'Nosh App Tutorial', href:'https://www.youtube.com/watch?v=mzoV1G636Pw', orientation:'horizontal', in:['Motion Design > App Demo','Motion Design > Explainer'], client:'NoshForGood', words:'software how to walkthrough animation food' },
@@ -46,7 +47,18 @@ var ABPORTFOLIO_ITEMS = [
 	{ title:'Spotify Growth 03', href:'https://www.youtube.com/shorts/h5RNyXS0Co8', orientation:'vertical', in:['Ads > Apps And Services'], client:'Pitch-us', words:'music artist marketing ugc talking head' },
 	{ title:'Burnt Out', href:'https://www.youtube.com/shorts/GDAYxyMicEY', orientation:'vertical', in:['Short Form > Talking Head'], client:'', words:'productivity time personal brand creator captions' },
 	{ title:'Ushuaia Pro 03', href:'https://www.youtube.com/shorts/Yr35QW_fFTE', orientation:'vertical', in:['Ads > Sports','Ads > Product'], client:'Senda Athletics', words:'football soccer futsal shoes ecommerce' },
-	{ title:'Spotify Growth 04', href:'https://www.youtube.com/shorts/d2vdGKjyYKs', orientation:'vertical', in:['Ads > Apps And Services'], client:'Pitch-us', words:'music artist marketing ugc talking head' }
+	{ title:'Spotify Growth 04', href:'https://www.youtube.com/shorts/d2vdGKjyYKs', orientation:'vertical', in:['Ads > Apps And Services'], client:'Pitch-us', words:'music artist marketing ugc talking head' },
+	/* Ready, waiting for an unlisted YouTube link: paste it in href and the video appears. */
+	{ title:'McDonald’s x Qasim Shopping', href:'https://www.youtube.com/watch?v=TUxCbxEuSyg', orientation:'horizontal', in:['Motion Design > Logo And Titles'], client:'McDonald’s', words:'logo animation intro coming soon food promo' },
+	{ title:'Codexa Category', href:'https://www.youtube.com/shorts/8iI3W70SPik', orientation:'vertical', in:['Short Form > Talking Head'], client:'Codexa', words:'business founder software tech captions motion graphics reel' },
+	{ title:'Codexa Linkedin', href:'https://www.youtube.com/shorts/8Fh8hBRG6fg', orientation:'vertical', in:['Short Form > Talking Head'], client:'Codexa', words:'business founder software tech social captions motion graphics reel' },
+	{ title:'Codexa Losing Money', href:'https://www.youtube.com/shorts/0RCXZnekMUI', orientation:'vertical', in:['Short Form > Talking Head'], client:'Codexa', words:'business founder software tech captions motion graphics reel' },
+	{ title:'Codexa Scale', href:'https://www.youtube.com/shorts/ccXLL8YG9XU', orientation:'vertical', in:['Short Form > Talking Head'], client:'Codexa', words:'business founder software tech captions motion graphics reel' },
+	{ title:'Cire Homes Turnaround', href:'https://www.youtube.com/shorts/G-aqOMDtfYQ', orientation:'vertical', in:['Ads > Real Estate'], client:'Cire Homes', words:'rental property airbnb remodeling homes agent' },
+	{ title:'Cire Homes Remodeling', href:'https://www.youtube.com/shorts/ZrVqR2Hqfdo', orientation:'vertical', in:['Ads > Real Estate'], client:'Cire Homes', words:'rental property airbnb value add remodel homes agent' },
+	{ title:'TenderIQ Launch Reel', href:'https://www.youtube.com/shorts/xCal5ajoXnc', orientation:'vertical', in:['Motion Design > SaaS And Product Launch'], client:'TenderIQ', words:'software ai app startup animation tender bid' },
+	{ title:'Mental Health Podcast Reel', href:'https://www.youtube.com/shorts/sUHfn02gXzQ', orientation:'vertical', in:['Short Form > Podcast Clips'], client:'', words:'podcast clip interview captions men trauma' },
+	{ title:'Nutrition Talking Head', href:'', orientation:'horizontal', in:['Long Form > Talking Head'], client:'', words:'health education food youtube expert graphics' }
 ];
 
 /* The four types, in the order the page shows them. */
@@ -70,12 +82,12 @@ var AB_CLIENTS = [
 	{ name:'TenderIQ', type:'AI tool for bid teams' },
 	{ name:'Codexa', type:'Technology company, Canada' },
 	{ name:'Cire Homes', type:'Short-term rental management, Atlanta' },
+	{ name:'Baxtel', type:'Data center platform and podcast' },
 	{ name:'NoshForGood', type:'Food app' },
 	{ name:'Pitch-us', type:'Spotify marketing for artists' },
 	{ name:'Modern Entertainments', type:'Entertainment brand' },
 	{ name:'Quality First Turf', type:'Turf company' },
 	{ name:'omarqudmanii', type:'Creator' },
 	{ name:'AB Auto Repair', type:'Auto repair shop' },
-	{ name:'Dania Gardania’s Flower Market', type:'Flower market' },
-	{ name:'Runechat', type:'Gaming community' }
+	{ name:'Dania Gardania’s Flower Market', type:'Flower market' }
 ];
