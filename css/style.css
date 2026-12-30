@@ -274,8 +274,23 @@ button { cursor: pointer; }
 [data-orientation="vertical"] .arslanbehleem-thumb { aspect-ratio: 3 / 4; }
 [data-orientation="horizontal"] .arslanbehleem-thumb { aspect-ratio: 16 / 9; }
 
+/* Tall videos: YouTube repeats the cover beside it, so blur those two strips */
+[data-orientation="vertical"] .arslanbehleem-thumb { isolation: isolate; }
+[data-orientation="vertical"] .arslanbehleem-thumb::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    -webkit-mask: linear-gradient(90deg, #000 12.5%, transparent 12.5% 87.5%, #000 87.5%);
+    mask: linear-gradient(90deg, #000 12.5%, transparent 12.5% 87.5%, #000 87.5%);
+    transition: transform 0.35s ease;
+}
+
 .arslanbehleem-thumb::after {
     content: "";
+    z-index: 2;
     position: absolute;
     right: 0.625rem;
     top: 0.625rem;
@@ -286,7 +301,7 @@ button { cursor: pointer; }
 }
 
 @media (hover: hover) {
-    .arslanbehleem-workitem:hover img { transform: scale(1.04); }
+    .arslanbehleem-workitem:hover img, .arslanbehleem-workitem:hover .arslanbehleem-thumb::before { transform: scale(1.04); }
     .arslanbehleem-workitem:hover strong { text-decoration: underline; text-underline-offset: 0.2em; }
 }
 
