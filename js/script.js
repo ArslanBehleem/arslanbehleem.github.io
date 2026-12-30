@@ -187,7 +187,7 @@ function render() {
 			return (!state.type || p.type === state.type) && (!state.niche || p.niche === state.niche);
 		})[0] || places(item)[0];
 		return '<a class="arslanbehleem-workitem arslanbehleem-lightbox-link" href="' + esc(item.href) + '" data-embed-src="https://www.youtube.com/embed/' + id + '?autoplay=1&amp;rel=0&amp;playsinline=1" data-orientation="' + item.orientation + '" aria-label="Watch ' + esc(item.title) + '">' +
-			'<div class="arslanbehleem-thumb"><img src="https://i.ytimg.com/vi_webp/' + id + (wide ? '/maxresdefault' : '/sddefault') + '.webp" data-fallback="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" decoding="async"></div>' +
+			'<div class="arslanbehleem-thumb"><img src="' + (item.cover ? 'images/covers/' + esc(item.cover) : 'https://i.ytimg.com/vi_webp/' + id + (wide ? '/maxresdefault' : '/sddefault')) + '.webp" data-fallback="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" decoding="async"></div>' +
 			'<div class="arslanbehleem-workmeta"><strong>' + esc(item.title) + '</strong><span>' + esc(niche.niche) + '</span></div></a>';
 	}).join('') || '<div class="ab-empty"><p>No video for “' + esc(state.q) + '” here yet. Tell me what you need and I’ll send something close.</p><a class="arslanbehleem-btn" href="#arslanbehleem-contact">Ask for a sample</a></div>';
 
