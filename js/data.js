@@ -25,7 +25,7 @@ var ABPORTFOLIO_ITEMS = [
 	{ title:'ReelRise App Showcase', href:'https://www.youtube.com/shorts/c2bVSSn38AU', orientation:'vertical', in:['Ads > Apps And Services','Motion Design > App Demo'], client:'ReelRise', words:'mobile software ai ugc promo' },
 	{ title:'Baxtel Data Center Podcast', href:'https://www.youtube.com/watch?v=D1j5mM9kSPs', orientation:'horizontal', in:['Long Form > Podcast'], client:'Baxtel', words:'interview episode youtube tech data center business' },
 	{ title:'Senda Athletics', href:'https://www.youtube.com/shorts/y4I0nt2Xzk4', orientation:'vertical', in:['Ads > Sports','Ads > Product'], client:'Senda Athletics', words:'football soccer futsal ball shoes ecommerce' },
-	{ title:'Funnel Breakdown', href:'https://www.youtube.com/shorts/zT6SRGPZ8A4', orientation:'vertical', in:['Short Form > Talking Head'], client:'', words:'business marketing sales coach reel captions' },
+	{ title:'Ideal Clients', href:'https://www.youtube.com/shorts/zT6SRGPZ8A4', orientation:'vertical', in:['Short Form > Talking Head'], client:'', words:'business marketing sales coach reel captions' },
 	{ title:'Nosh App Tutorial', href:'https://www.youtube.com/watch?v=mzoV1G636Pw', orientation:'horizontal', in:['Motion Design > App Demo','Motion Design > Explainer'], client:'NoshForGood', words:'software how to walkthrough animation food' },
 	{ title:'Ushuaia Pro 01', href:'https://www.youtube.com/shorts/_6oWPU3cExA', orientation:'vertical', in:['Ads > Sports','Ads > Product'], client:'Senda Athletics', words:'football soccer futsal shoes sneakers ecommerce' },
 	{ title:'Content Strategy', href:'https://www.youtube.com/shorts/IZEB2PcZ2b0', orientation:'vertical', in:['Short Form > Motion Shorts'], client:'', words:'animation motion graphics social media marketing campaign' },
@@ -81,7 +81,7 @@ var AB_CLIENTS = [
 	{ name:'Pitch-us', type:'Spotify marketing for artists' },
 	{ name:'Modern Entertainments', type:'Entertainment brand' },
 	{ name:'Quality First Turf', type:'Turf company' },
-	{ name:'omarqudmanii', type:'Creator' },
+	{ name:'Omar Qudmani', type:'Creator' },
 	{ name:'AB Auto Repair', type:'Auto repair shop' },
 	{ name:'Dania Gardania’s Flower Market', type:'Flower market' }
 ];

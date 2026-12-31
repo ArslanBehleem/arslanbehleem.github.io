@@ -6,19 +6,12 @@
 var AB_WHATSAPP_NUMBER = '923003436412';
 
 (function () {
-	function esc(s) {
-		return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-			return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-		});
-	}
-
 	/* ---------- Client list, in the order of js/data.js ---------- */
 	var root = document.getElementById('arslanbehleem-clientlist');
 	if (root) {
 		root.innerHTML = AB_CLIENTS.map(function (c) {
 			var has = ABPORTFOLIO_ITEMS.some(function (v) { return v.href && v.client === c.name; });
-			return '<li class="ab-client"><div><strong>' + esc(c.name) + '</strong><span>' + esc(c.type) + '</span></div>' +
-				(has ? '<a href="?find=' + encodeURIComponent(c.name) + '" data-work-find="' + esc(c.name) + '" aria-label="See work for ' + esc(c.name) + '">See work</a>' : '') + '</li>';
+			return abClientRow(c, has);
 		}).join('');
 	}
 
@@ -105,6 +98,39 @@ var AB_WHATSAPP_NUMBER = '923003436412';
 		}).observe(footer);
 	}
 
+	// Phone back button closes an open video instead of leaving the page
+	var lb = document.getElementById('arslanbehleem-lightbox');
+	// Load popup videos without adding entries to the browser history
+	var lbFrame = document.getElementById('arslanbehleem-lightbox-frame');
+	var srcProp = window.HTMLIFrameElement && Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'src');
+	if (lbFrame && srcProp && srcProp.set) {
+		Object.defineProperty(lbFrame, 'src', {
+			configurable: true,
+			get: function () { return srcProp.get.call(lbFrame); },
+			set: function (v) {
+				var parent = lbFrame.parentNode, next = lbFrame.nextSibling;
+				if (parent) parent.removeChild(lbFrame);
+				srcProp.set.call(lbFrame, v);
+				if (parent) parent.insertBefore(lbFrame, next);
+			}
+		});
+	}
+	if (lb && window.history && history.pushState && 'MutationObserver' in window) {
+		var lbOpen = false;
+		new MutationObserver(function () {
+			var now = lb.classList.contains('open');
+			if (now === lbOpen) return;
+			lbOpen = now;
+			if (now) history.pushState({ abVideo: 1 }, '');
+			else if (history.state && history.state.abVideo) history.back();
+		}).observe(lb, { attributes: true, attributeFilter: ['class'] });
+		window.addEventListener('popstate', function () {
+			if (!lbOpen) return;
+			var x = lb.querySelector('.arslanbehleem-lightbox-close');
+			if (x) x.click();
+		});
+	}
+
 	/* ---------- Quick brief form ---------- */
 	var form = document.getElementById('arslanbehleem-brief');
 	if (!form) return;
@@ -165,39 +191,6 @@ var AB_WHATSAPP_NUMBER = '923003436412';
 			});
 		});
 	});
-
-	// Phone back button closes an open video instead of leaving the page
-	var lb = document.getElementById('arslanbehleem-lightbox');
-	// Load popup videos without adding entries to the browser history
-	var lbFrame = document.getElementById('arslanbehleem-lightbox-frame');
-	var srcProp = window.HTMLIFrameElement && Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'src');
-	if (lbFrame && srcProp && srcProp.set) {
-		Object.defineProperty(lbFrame, 'src', {
-			configurable: true,
-			get: function () { return srcProp.get.call(lbFrame); },
-			set: function (v) {
-				var parent = lbFrame.parentNode, next = lbFrame.nextSibling;
-				if (parent) parent.removeChild(lbFrame);
-				srcProp.set.call(lbFrame, v);
-				if (parent) parent.insertBefore(lbFrame, next);
-			}
-		});
-	}
-	if (lb && window.history && history.pushState && 'MutationObserver' in window) {
-		var lbOpen = false;
-		new MutationObserver(function () {
-			var now = lb.classList.contains('open');
-			if (now === lbOpen) return;
-			lbOpen = now;
-			if (now) history.pushState({ abVideo: 1 }, '');
-			else if (history.state && history.state.abVideo) history.back();
-		}).observe(lb, { attributes: true, attributeFilter: ['class'] });
-		window.addEventListener('popstate', function () {
-			if (!lbOpen) return;
-			var x = lb.querySelector('.arslanbehleem-lightbox-close');
-			if (x) x.click();
-		});
-	}
 
 	function fallbackCopy(text) {
 		var ta = document.createElement('textarea');

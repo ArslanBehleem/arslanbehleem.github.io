@@ -213,7 +213,8 @@ button { cursor: pointer; }
 .ab-service { display: flex; flex-direction: column; align-items: flex-start; padding-top: 1.125rem; border-top: 3px solid var(--blue); }
 .ab-service h3 { font-size: 1.375rem; }
 .ab-service p { margin: 0.625rem 0 1rem; color: var(--muted-dark); }
-.ab-service a { margin-top: auto; padding-block: 0.375rem; color: var(--sky); font-weight: 500; text-underline-offset: 0.25em; }
+.ab-service-links { display: flex; flex-direction: column; align-items: flex-start; }
+.ab-service a { padding-block: 0.375rem; color: var(--sky); font-weight: 500; text-underline-offset: 0.25em; }
 .ab-tools { margin-top: 2rem; }
 
 @media (max-width: 899px) { .ab-services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -328,6 +329,9 @@ button { cursor: pointer; }
     .arslanbehleem-workmeta span { font-size: 0.875rem; }
 }
 
+/* Videos after the first page: in the HTML for search engines, shown only without JavaScript */
+.js .ab-more { display: none; }
+
 /* ---------- Clients ---------- */
 
 .arslanbehleem-clients { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2.5rem; margin-top: 2rem; border-top: 3px solid var(--blue); }
@@ -419,6 +423,25 @@ textarea.arslanbehleem-input { display: block; resize: vertical; }
 .arslanbehleem-lightbox-inner { position: relative; background: #000; border-radius: var(--radius); }
 .arslanbehleem-lightbox iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: var(--radius); }
 .arslanbehleem-lightbox-close { position: absolute; right: 0; top: -52px; width: 44px; height: 44px; border: 0; border-radius: 6px; background: var(--white); color: var(--navy); font-size: 1.125rem; }
+
+/* ---------- Service pages (built by _build/build.js) ---------- */
+
+.ab-crumb { margin-bottom: 1rem; font-weight: 500; }
+.ab-crumb a { display: inline-block; padding-block: 0.625rem; text-underline-offset: 0.25em; }
+.ab-pagehero .arslanbehleem-h1 { font-size: clamp(2.25rem, 4.6vw, 3.5rem); }
+.ab-pagehero h2 { font-size: 1.375rem; }
+.ab-pagehero .arslanbehleem-price { --muted-dark: #B4C2DC; background: var(--navy); color: var(--white); box-shadow: 0 24px 60px rgba(4, 9, 24, 0.45); }
+.ab-pagehero .arslanbehleem-price-list { margin-bottom: 0; }
+.ab-pagework .arslanbehleem-workgrid { margin-top: 2rem; }
+
+.ab-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; margin-top: 2rem; }
+.ab-faq h3 { font-size: 1.1875rem; line-height: 1.3; }
+.ab-faq p { margin-top: 0.5rem; max-width: 60ch; color: var(--muted-dark); }
+
+.ab-others-title { margin-top: 3rem; font-size: 1.1875rem; }
+.ab-others { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 0.5rem; }
+.ab-others a { padding-block: 0.625rem; color: var(--sky); font-weight: 500; text-underline-offset: 0.25em; }
+@media (max-width: 899px) { .ab-faq { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
 
 /* ---------- 404 ---------- */
 
